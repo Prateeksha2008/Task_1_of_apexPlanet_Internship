@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My First Webpage</title>
+
+  <!-- ===================== CSS (Step 2: Style the Webpage) ===================== -->
+  <style>
+    /* Reset and base styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f6f5;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    /* Header / navigation */
+    header {
+      background-color: #0d4d4d;
+      color: #ffffff;
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+    }
+
+    nav a {
+      color: #ffffff;
+      margin-left: 1.5rem;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: #ffb703;
+    }
+
+    /* Hero section */
+    .hero {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      background: linear-gradient(135deg, #0d4d4d 0%, #1b7a6b 100%);
+      color: #ffffff;
+    }
+
+    .hero h2 {
+      font-size: 2.2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    /* Main content */
+    main {
+      max-width: 800px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 1.8rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    section h3 {
+      color: #0d4d4d;
+      margin-bottom: 0.6rem;
+      border-left: 4px solid #ffb703;
+      padding-left: 0.6rem;
+    }
+
+    section p {
+      margin-bottom: 0.8rem;
+    }
+
+    .webpage-image {
+      width: 100%;
+      max-width: 350px;
+      display: block;
+      margin: 1rem auto;
+      border-radius: 8px;
+    }
+
+    a.inline-link {
+      color: #1b7a6b;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    /* Interactivity section */
+    .interact-box {
+      text-align: center;
+    }
+
+    #greetBtn {
+      background-color: #ffb703;
+      color: #222;
+      border: none;
+      padding: 0.7rem 1.6rem;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    #greetBtn:hover {
+      background-color: #ffa000;
+      transform: translateY(-2px);
+    }
+
+    #message {
+      margin-top: 1rem;
+      font-weight: 600;
+      color: #0d4d4d;
+      min-height: 1.4rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.2rem;
+      color: #666;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<!-- ===================== HTML (Step 1: Page Structure) ===================== -->
+<body>
+
+  <header>
+    <h1>My First Webpage</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#links">Links</a>
+      <a href="#interact">Try It</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h2>Basics of Web Development</h2>
+    <p>A simple practice page built with HTML for structure, CSS for style, and JavaScript for interactivity.</p>
+  </div>
+
+  <main>
+    <section id="about">
+      <h3>About This Page</h3>
+      <p>
+        This webpage was created as part of a beginner web development exercise.
+        It demonstrates headings, paragraphs, an image, and a hyperlink &mdash;
+        the basic building blocks of any HTML page.
+      </p>
+      <img
+        class="webpage-image"
+        src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=500&q=80"
+        alt="Laptop showing code on screen"
+      >
+      <p>
+        Every webpage starts with structure. Once the structure is in place,
+        styling and behavior can be layered on top of it.
+      </p>
+    </section>
+
+    <section id="links">
+      <h3>Helpful Resources</h3>
+      <p>
+        Want to learn more about web development basics? Check out the
+        <a class="inline-link" href="https://developer.mozilla.org/en-US/docs/Learn" target="_blank" rel="noopener">
+          MDN Web Docs Learning Area
+        </a>
+        for free, in-depth tutorials on HTML, CSS, and JavaScript.
+      </p>
+    </section>
+
+    <section id="interact" class="interact-box">
+      <h3>Try the Interactivity</h3>
+      <p>Click the button below to see a basic JavaScript interaction in action.</p>
+      <button id="greetBtn">Click Me</button>
+      <p id="message"></p>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 My First Webpage &mdash; Built for Task 1: Basics of Web Development
+  </footer>
+
+  <!-- ===================== JavaScript (Step 3: Add Interactivity) ===================== -->
+  <script>
+    const button = document.getElementById('greetBtn');
+    const message = document.getElementById('message');
+
+    button.addEventListener('click', function () {
+      alert('Hello! You just triggered your first JavaScript interaction.');
+      message.textContent = 'Button clicked at ' + new Date().toLocaleTimeString();
+    });
+  </script>
+
+</body>
+</html>
